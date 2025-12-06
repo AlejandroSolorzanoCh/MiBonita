@@ -1,0 +1,185 @@
+/* Importamos fuentes elegantes */
+body {
+    font-family: 'Lora', serif;
+    /* Fondo suave color crema/rosado muy pálido */
+    background-color: #fdfbf7; 
+    /* Si quieres mantener la imagen de tulipanes de fondo, descomenta la siguiente línea: */
+    /* background-image: url('https://images.unsplash.com/photo-1503925830086-1206eb266536?q=80&w=2000&auto=format&fit=crop'); */
+    background-size: cover;
+    background-attachment: fixed; /* El fondo se queda quieto */
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden; /* Evita barras de desplazamiento si una nota se sale un poco */
+}
+
+/* El cuadrado central (La carta principal) */
+.contenedor {
+    background-color: rgba(255, 255, 255, 0.95); 
+    padding: 3rem; 
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 40%; /* Un poco más estrecho para dejar espacio a las notas */
+    min-width: 400px;
+    border: 1px solid #e6d5b8;
+    position: relative;
+    z-index: 100; /* Siempre por encima de las notitas */
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    color: #b06d71; 
+    font-size: 2.8rem;
+    margin-bottom: 1.5rem;
+}
+
+textarea {
+    width: 100%;
+    height: 120px;
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 2px solid #eee;
+    border-radius: 8px;
+    background-color: #fafafa;
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    resize: none;
+    box-sizing: border-box;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: #b06d71;
+    background-color: #fff;
+}
+
+button {
+    background-color: #c78286;
+    color: white;
+    border: none;
+    padding: 10px 35px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border-radius: 50px;
+    font-family: 'Lora', serif;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    background-color: #b06d71;
+    transform: scale(1.05);
+}
+
+/* --- ESTILO DE LAS NOTAS PEQUEÑAS (Los papelitos) --- */
+.nota-flotante {
+    position: absolute;
+    background-color: #fff; /* Color papel blanco */
+    color: #555;
+    padding: 10px 15px;
+    font-family: 'Dancing Script', cursive; /* Letra tipo mano */
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-align: center;
+    
+    /* Hacemos que parezcan papelitos recortados */
+    width: 120px; /* Ancho fijo para que sean cuadraditas */
+    box-shadow: 2px 4px 8px rgba(0,0,0,0.1); /* Sombrita para que floten */
+    border-radius: 2px 2px 15px 2px; /* Una esquina levantada */
+    border: 1px solid #f0f0f0;
+    
+    z-index: 1; /* Detrás del cuadro principal */
+    user-select: none; /* No se puede seleccionar el texto */
+    transition: opacity 0.5s ease;
+}
+
+/* Algunos colores variados para las notas (opcional, para dar vida) */
+.nota-flotante:nth-child(even) {
+    background-color: #fffdf0; /* Un amarillo muy pálido */
+}
+.nota-flotante:nth-child(3n) {
+    background-color: #fff5f6; /* Un rosado muy pálido */
+}
+/* --- ESTILO DE LA CARTA DE DISCULPAS EMERGENTE --- */
+
+/* El fondo oscuro transparente que cubre toda la pantalla */
+.modal-fondo {
+    display: flex; /* Usamos flex para centrar la carta */
+    justify-content: center;
+    align-items: center;
+    position: fixed; /* Se queda fijo sobre todo lo demás */
+    z-index: 200; /* Por encima de todo, incluido el cuadro principal */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5); /* Fondo negro semitransparente */
+    
+    opacity: 0; /* Empieza invisible */
+    pointer-events: none; /* No se puede interactuar con él */
+    transition: opacity 0.4s ease; /* Animación suave de aparición */
+}
+
+/* La carta en sí */
+.carta-contenido {
+    background-color: #fffaf0; /* Un color papel más cálido y crema */
+    padding: 50px;
+    border: 3px solid #e6d5b8; /* Borde elegante */
+    width: 60%;
+    max-width: 700px; /* No dejar que sea demasiado ancha */
+    border-radius: 20px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.2); /* Sombra profunda para que "flote" */
+    position: relative;
+    text-align: left; /* El texto de una carta se lee mejor alineado a la izquierda */
+    
+    /* Animación de entrada: empieza un poco más abajo y sube */
+    transform: translateY(30px);
+    transition: transform 0.4s ease;
+}
+
+/* Título de la carta */
+.carta-contenido h2 {
+    font-family: 'Dancing Script', cursive;
+    color: #b06d71;
+    font-size: 3rem;
+    margin-top: 0;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Texto de la carta */
+.carta-contenido p {
+    font-size: 1.3rem;
+    line-height: 1.8; /* Más espacio entre líneas para que sea fácil de leer */
+    color: #4a4a4a;
+    margin-bottom: 20px;
+}
+
+/* El botón "X" para cerrar */
+.cerrar-carta {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 35px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.cerrar-carta:hover {
+    color: #b06d71; /* Cambia de color al pasar el mouse */
+}
+
+/* CLASE ACTIVA: Esto se añade con JavaScript para mostrar la carta */
+.modal-fondo.mostrar {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-fondo.mostrar .carta-contenido {
+    transform: translateY(0); /* La carta sube a su posición final */
+}
